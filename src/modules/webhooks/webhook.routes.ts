@@ -1,9 +1,8 @@
 import { Router } from "express";
-import { handlePaymeWebhook } from "./payme.webhook";
+import { handlePaymeWebhook } from "./paymeWebhook.controller";
 
 const router = Router();
 
-// PayMe IPN endpoint (PUBLIC)
 router.post("/payme/ipn", handlePaymeWebhook);
 
 export default router;

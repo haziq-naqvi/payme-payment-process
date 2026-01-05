@@ -72,4 +72,5 @@ CREATE TABLE webhook_logs (
   received_at TIMESTAMP DEFAULT NOW()
 );
 
+
 COMMIT;

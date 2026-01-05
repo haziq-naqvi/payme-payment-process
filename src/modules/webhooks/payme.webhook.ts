@@ -25,9 +25,19 @@ function verifyPaymeSignature(payload: any, signature: string) {
 
 export async function handlePaymeWebhook(req: Request, res: Response) {
   try {
+    
     // PayMe sends x-www-form-urlencoded
     const payload = req.body;
+    const isLocal = process.env.NODE_ENV !== "production";
 
+if (!isLocal) {
+  const signature =
+    payload.payme_signature || payload.signature;
+
+  if (!verifyPaymeSignature(payload, signature)) {
+    return res.status(401).send("Invalid signature");
+  }
+}
     const paymeEventId =
       payload.transaction_id || payload.sale_id;
 
