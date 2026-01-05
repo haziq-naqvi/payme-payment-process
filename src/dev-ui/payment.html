@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PayMe Payment Test</title>
+</head>
+<body>
+  <h2>PayMe Payment Demo</h2>
+
+  <label>Amount:</label>
+  <input id="amount" type="number" value="1000" />
+  <br /><br />
+
+  <label>Committee ID:</label>
+  <input id="committee" type="number" value="1" />
+  <br /><br />
+
+  <button onclick="pay()">Pay</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    async function pay() {
+      const amount = Number(document.getElementById("amount").value);
+      const committee_id = Number(document.getElementById("committee").value);
+
+      const res = await fetch("/payments/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount, committee_id })
+      });
+
+      const data = await res.json();
+      document.getElementById("result").innerText =
+        JSON.stringify(data, null, 2);
+
+      // 🔴 IMPORTANT: redirect to PayMe UI
+      if (data.payme_response?.sale_url) {
+        window.location.href = data.payme_response.sale_url;
+      } else {
+        alert("PayMe did not return a payment URL");
+      }
+    }
+  </script>
+</body>
+</html>
